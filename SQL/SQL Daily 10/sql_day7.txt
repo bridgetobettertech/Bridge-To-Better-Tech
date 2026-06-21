@@ -1,0 +1,62 @@
+1.)COMMIT
+	Commits (saves) the changes made by the current transaction permanently to the database.
+		Example:
+			START TRANSACTION;
+			UPDATE employee SET salary = salary + 1000 WHERE dept = 'Sales';
+			COMMIT;
+	
+2.)ROLLBACK
+	Cancels all changes made by the current transaction since the last COMMIT or ROLLBACK.
+		Example:
+			START TRANSACTION;
+			UPDATE employee SET salary = salary + 500;
+			ROLLBACK;
+			
+3.) SAVEPOINT
+	A marker within a transaction to which you can later rollback without affecting the entire transaction.
+		Example:
+			START TRANSACTION;
+			UPDATE employee SET salary = salary + 500;
+			SAVEPOINT sp1;
+			UPDATE employee SET salary = salary + 1000 WHERE emp_id = 103;
+			ROLLBACK TO sp1;
+			COMMIT;
+		
+4.) SQL Arithmetic Operators
+	 ADDITION '+'  SELECT 10=+5;
+	 SUBTRACION '-' SELECT 10-5;
+    MULTIPLICATION '*' SELECT 10*5;
+	DIVISION '/' SELECT 10/5;
+	MODULUS(REMAINDER ) 10%5;
+	
+5.) SQL Comparison Operators
+	EQUALS TO '=' WHERE AGE =30;
+	NOT EQUALS TO '!= OR <>' WHERE AGE != 30;
+	GREATER THAN '>' WHERE AGE >30;
+	LESS THAN '<' WHERE AGE <30;
+	GREATER THAN OR EQUALS TO '>=' WHERE AGE >= 30;
+	LESS THAN OR EQUALS TO '<=' WHERE AGE <= 30;
+	
+6.) ROUND() Function
+		Rounds a numeric value to a specified number of decimal places.
+			Syntax:
+				SELECT ROUND(123.4567, 2);  -- Output: 123.46
+				
+7.) INSTR() Function
+	Returns the position of the first occurrence of a substring within a string.
+		Syntax:
+			SELECT INSTR('Hello World', 'World');  -- Output: 7
+			
+8.)SUBSTRING() Function
+	Extracts a substring from a string starting from a specified position.
+		Syntax:
+			SELECT SUBSTRING('Hello World', 7, 5);  -- Output: World
+			
+9.) How to Find Duplicate Records
+	To detect duplicate values in a column:
+		Example:
+			SELECT name, COUNT(*)	
+			FROM students	
+			GROUP BY name
+			HAVING COUNT(*) > 1;
+	

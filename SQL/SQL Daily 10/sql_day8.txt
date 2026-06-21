@@ -1,0 +1,80 @@
+1.What is an Alias in SQL?
+	An Alias is a temporary name assigned to a table or a column in a SQL query. 
+	It exists only for the duration of the query and makes results more readable, shortens complex table/column names, or clarifies ambiguous fields in multi-table queries.
+		Types:
+			Column Alias
+			Table Alias
+				Syntax:
+					SELECT column_name AS alias_name FROM table_name;
+					OR
+					SELECT column_name alias_name FROM table_name;
+
+				Example:
+					SELECT first_name AS Name, salary AS 'Monthly Salary' FROM employees;
+
+2.Scalar functions?
+	Scalar functions take a single value as input and return a single value as output. 
+	They’re used in queries to transform or compute values.
+		Categories of Scalar Functions:
+			1.String Functions:
+				UCASE(), LCASE(), LEN(), SUBSTRING(), CONCAT()
+			2.Numeric Functions;
+				ABS(), ROUND(), CEIL(), FLOOR(), POWER()
+			3.Date Functions:
+				NOW(), GETDATE(), DAY(), MONTH()
+				
+3. What is User-defined function? What are its various types?
+	A User-Defined Function is a custom function created by the user to encapsulate a logic and return a value when called in a query.
+		Types:
+			1.Scalar UDF: Returns a single value.
+			2.Inline Table-Valued Function (ITVF): Returns a table with a single SELECT.
+			3.Multi-Statement Table-Valued Function (MTVF): Returns a table using multiple statements inside.
+			
+4.What is OLTP?
+	OLTP (Online Transaction Processing) is a category of software applications used for managing transaction-based applications.
+		 Features:
+			High volume of simple, short transactions.
+			Fast insert/update/delete operations.
+			Maintains data integrity in multi-user environments.
+			
+5.What is OLAP?
+	OLAP (Online Analytical Processing) systems are designed for querying and reporting on large amounts of data.
+		 Features:
+			Optimized for complex queries and analysis.
+			Supports aggregation like SUM, AVG, COUNT, GROUP BY.
+			Typically involves historical data stored in data warehouses.
+
+6.Differences between OLTP and OLAP.
+	Purpose:
+		OLTP- Process real-time transactions
+		OLAP- Analyze large volumes of data
+	Operaions:
+		OLTP- INSERT, UPDATE, DELETE, SELECT
+		OLAP- INSERT, UPDATE, DELETE, SELECT
+	Data volume:
+		OLTP- Small transactions
+		OLAP- Huge historical data
+	Design:
+		OLTP- Normalized (3NF, BCNF)
+		OLAP- De-normalized (Star, Snowflake schemas)
+	Speed:
+		OLTP- Very fas for short queries
+		OLAP- Slower for complex queries
+
+7.What is Collation in SQL?
+	Collation determines how string data is sorted and compared in a database.
+	Controls character set, case-sensitivity, accent-sensitivity, and sort order.
+	
+8.What is a Stored Procedure?
+	A Stored Procedure is a precompiled set of one or more SQL statements stored in the database that can be executed as a single unit.
+		Benefits:
+			Increases performance (precompiled)
+			Enhances security
+			Supports modular programming
+		
+9.What is a Recursive Stored Procedure?
+	A Recursive Stored Procedure is a stored procedure that calls itself either directly or indirectly to solve a problem.
+	
+10.How to Create Empty Tables with the Same Structure as Another Table?
+	CREATE TABLE NewTable LIKE ExistingTable; ( copies structure + indexes.)
+	CREATE TABLE NewTable AS SELECT * FROM ExistingTable WHERE 1=0; ( copies structure only.)

@@ -1,0 +1,72 @@
+Q.1) What is SQL?
+		SQL stands for Structured Query Language.
+		It used to manage and manipulate relational databases.
+		It allows you to create, modify, retrieve, and control data efficiently using simple commands.
+
+
+Q.2) What is a Database?
+		A database is an organized collection of structured information or data.
+		Allows efficient storage, retrival and management of data.
+
+
+Q.3) Difference between BETWEEN and IN operators in SQL
+		BETWEEN
+			used to select value within a given range.
+				ex. WHERE age BETWEEN 18 AND 30
+		IN
+			used to check if value matches any value in alist.
+				ex. WHERE city IN ('PUNE', 'MUMBAI', 'NAGPUR')
+				
+
+Q.0 What do you mean by Data Definition Language (DDL)?
+		DDL stands for Data Definition Language.
+		DDL consists of SQL commands that defines database structure or schema.
+		DDL allows to work with database structure.
+		
+			Examples:
+
+				CREATE — to create tables or databases
+				ALTER — to modify existing structures
+				DROP — to delete tables/databases
+				TRUNCATE — to remove all records from a table
+				
+
+Q.5) What do you mean by Data Manipulation Language (DML)?
+        DML stands for Data Manipulation Language.
+		DML consists of SQL commands that used to manipulate data within existing database objects.
+		It allows to work with data
+		
+            Examples:
+			
+                INSERT — to add data
+                UPDATE — to modify data
+                DELETE — to remove data
+                SELECT — to retrieve data
+				
+
+Q.6) Difference between Primary Key and Unique Constraints
+        Primary Key	
+			Uniquely identifies each record in a table.
+			Cannot have NULL values.
+			Only one primary key per table.
+		Unique Constraint
+			Ensures all values in a column or set of columns are unique.
+			Can have one NULL value (in most databases).
+			Multiple unique constraints can exist in a table.
+
+Q.7) What is a View in SQL?
+        A View is a virtual table in SQL.
+		It is created by a SQL query and displays data from one or more tables.
+		A view doesn’t store data physically — it simply shows data dynamically based on the underlying tables when you query the view.
+
+
+
+Q.9) What is Normalization?
+        Normalization is the process of organizing data in a database to reduce redundancy and improve data integrity.
+		It involves dividing large tables into smaller related tables and linking them through keys.
+		Normal Forms (NF): 1NF, 2NF, 3NF, BCNF, etc.
+
+
+Q.10) What is Denormalization?
+		Denormalization is the process of combining normalized tables to improve the read performance of a database, even at the cost of redundancy. 
+		It’s typically used in data warehousing and reporting scenarios.

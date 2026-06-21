@@ -1,0 +1,711 @@
+create database practice;
+
+use practice;
+
+create table department(
+dept_id int primary key,
+dept_name varchar(50)
+);
+insert into department values 
+(101,'Production'),
+(102,'Quality'),
+(103,'L0gistics');
+
+select * from department;
+
+CREATE TABLE employee(
+emp_id  int primary key,
+emp_name varchar(50),
+emp_salary int
+);
+insert into employee values
+(101,'Atharva',134000),
+(102,'Pruthviraj',120300),
+(103,'Makrand',210000);
+
+select * from employee;
+
+alter table employee add  column job varchar(50);
+
+update employee set job = 'Engineer' 
+where emp_id=101;
+
+update employee set job = 'devloper' 
+where emp_id=102;
+
+update employee set job = 'model' 
+where emp_id=103;
+
+select emp_name,job from employee;
+
+select emp_name,emp_salary 
+from employee;
+
+alter table employee
+change job emp_job varchar(50);
+
+select emp_name,12* ifnull(emp_salary,0) as anual_salary 
+from employee;
+
+select  * from department;
+
+alter table department
+add column dept_no int;
+
+update department 
+set dept_no = case dept_id
+	when 101 then 1
+    when 102 then 2
+    when 103 then 3
+end
+where dept_id in (101,102,103);
+
+desc employee;
+
+alter table employee 
+add  column dept_no int;
+
+update employee  
+set dept_no = case  emp_id
+	when 101 then 10
+    when 102 then 20
+    when 103 then 30
+end
+where emp_id in (101,102,103);
+select * from employee;
+
+select emp_name  
+from employee 
+where dept_no=10;
+
+insert into  employee values 
+(104,'jayesh',10000,'clerk',10),
+(105,'yash',5000,'clerk',20),
+(106,'om',9000,'salesman',20),
+(107,'bhurya',12000,'analyst',10),
+(108,'swaraj',7000,'salesman',20);
+
+select emp_name 
+from employee 
+where emp_job = 'clerk' 
+and emp_salary >3000;
+
+select emp_name,emp_job
+from employee
+where (emp_job =  'clerk' or emp_job='salesman'or  emp_job='analyst')
+and emp_salary>3000;
+
+
+alter table employee 
+add  column emp_com int;
+
+select * from employee; 
+update  employee 
+set emp_com = case  dept_no
+	when 10 then 2000
+    when 20 then 0
+end 
+where dept_no in (10,20);
+
+set sql_safe_updates=0;
+
+select * from employee;
+
+select emp_id,emp_name
+from employee 
+where emp_com is null 
+or emp_com =0;
+
+select emp_id,emp_name
+from employee 
+where emp_com is not null 
+and emp_com > 0;
+
+
+select curdate();
+
+alter table employee  
+add column hire_date date;
+select * from employee;
+
+update employee
+set hire_date  = case emp_id
+	when 101 then '2018-05-04'
+    when 102 then '2014-05-17'
+    when 103 then '2023-12-24'
+    when 104 then '2022-03-14'
+    when 105 then '2018-02-18'
+    when 106 then '2011-11-22'
+    when 107 then '2013-09-21'
+    when 108 then '2018-07-15'
+end
+where emp_id 
+in (101,102,103,104,105,106,107,108);
+
+select emp_name 
+from employee 
+where datediff(curdate(),hire_date) > 5*365;
+
+select emp_name 
+from employee 
+where hire_date 
+between '2018-06-30' and '2018-12-31';
+
+select curdate();
+
+
+create table lg(
+log_id int primary key auto_increment,
+username varchar(100),
+user_action varchar(50),
+log_time datetime default now()
+);
+
+alter table lg rename log;
+
+desc log;
+
+insert into log (username,user_action) 
+values  ('atharva','logged in'),
+('makrand','update bio'),
+('pruthvi','logged in'),
+('makrand','logged in');
+
+select * from log;
+
+select distinct username from log;
+
+show tables;
+select user();
+
+select emp_name from employee 
+where (dept_no=10 or dept_no=20 or dept_no=30) 
+or (emp_job = 'clerk' or emp_job='analyst' or emp_job='salesman');
+
+select emp_name 
+from employee
+where emp_name like 's%';
+
+
+select * from employee;
+
+select emp_name
+from employee
+where emp_name like'%h';
+
+show databases;
+show tables;
+select * from employee;
+
+select emp_name 
+from employee 
+where char_length(emp_name)=6;
+
+select emp_name 
+from employee 
+where emp_job != 'clerk';
+
+select emp_name 
+from employee 
+where emp_job 
+not in (select emp_name from employee where emp_job = 'clerk');
+
+select e1.emp_name
+from employee e1
+left join employee e2
+on e1.emp_id=e2.emp_id
+where job_nmae != 'clerk';	
+
+alter table employee 
+add column manager_id int;
+
+desc employee;
+
+select * from employee;
+
+insert into employee 
+values (109, 'Rohan', 300000, 'Manager', 10, 0, '2010-01-01', NULL),
+(110, 'Sameer', 280000, 'Manager', 20, 0, '2011-06-20', NULL);
+
+set sql_safe_updates =0;
+
+UPDATE employee SET manager_id = 109 
+WHERE dept_no = 10 AND emp_job != 'Manager';
+UPDATE employee  SET manager_id = 110 
+WHERE dept_no = 20 AND emp_job != 'Manager';
+UPDATE employee  SET manager_id = 109 
+WHERE dept_no = 30 AND emp_job != 'Manager';
+
+select emp_name 
+from employee where emp_id 
+not in (select emp_id 
+from employee where emp_job='manager');
+
+select emp_name from employee 
+where emp_id not in
+(select distinct manager_id from employee where manager_id is not null );
+
+select e1.emp_name,e1.emp_id,m.manager_id 
+from employee e1
+left join
+(select distinct manager_id from employee where manager_id is not null ) m
+on e1.emp_id = m.manager_id 
+where m.manager_id is null;
+
+SELECT e1.emp_name
+FROM emp e1
+WHERE NOT EXISTS (
+    SELECT 1 
+    FROM emp e2 
+    WHERE e2.mgr = e1.empno
+);
+
+select emp_name 
+from employee 
+where emp_job 
+not in ('clerk','analyst','engineer');
+
+select emp_name 
+from employee 
+where not (emp_job='clerk'or emp_job='analyst'or emp_job='engineer');
+
+select count(*) 
+from employee;
+
+select * from employee;
+
+select sum(ifnull(emp_salary,0)) + sum(ifnull(emp_com,0)) 
+as sum_of_salary 
+from employee;
+
+select max(emp_salary) 
+from employee;
+
+select min(emp_salary) 
+from employee;
+
+select avg(emp_salary) 
+from employee;
+
+select max(emp_salary) 
+from employee  
+where emp_job = 'clerk';
+
+select emp_name  
+from employee 
+where emp_salary=(select  max(emp_salary) 
+from employee 
+where emp_job ='clerk');
+
+select emp_name, max(emp_salary) 
+as maxsal from employee  
+where emp_job = 'clerk';
+
+select * from employee;
+select max(emp_salary) 
+from employee where dept_no=20;
+
+select min(emp_salary) 
+from employee 
+where emp_job	='salesman';
+
+select avg(emp_salary) 
+from employee 
+where emp_job ='manager';
+
+select sum(emp_salary) 
+from employee 
+where emp_job='analyst' and dept_no=10;   
+
+select emp_name,emp_salary 
+from employee 
+order by emp_salary;
+
+select emp_name,emp_salary 
+from employee 
+order by emp_salary desc;
+
+select emp_name 
+from employee 
+order by emp_name;
+
+select emp_id,emp_name,dept_no,emp_salary 
+from employee 
+order by emp_id asc,emp_name asc,dept_no asc,emp_salary asc;
+
+select * from employee
+order by emp_name,dept_no,emp_salary;
+
+select emp_name, 12*emp_salary + 12*ifnull(emp_com,0) as anual_salary 
+from employee 
+order by  anual_salary desc;
+
+select emp_name,emp_salary,
+(emp_salary * 0.15) as hra,
+(emp_salary *0.05) as pf,
+(emp_salary * 0.10) as da,
+((emp_salary +(emp_salary * 0.15)+(emp_salary * 0.10))-(emp_salary *0.05) )
+as total_sal 
+from employee
+order by total_sal desc;
+
+select dept_no, count(*) 
+from employee 
+group by  dept_no;
+
+select emp_job,count(*) from employee group by emp_job;
+
+select dept_no, sum(emp_salary) from employee 
+group by dept_no; 
+
+select dept_no,max(emp_salary) 
+from employee 
+group by dept_no; 
+
+select dept_no,min(emp_salary) 
+from employee 
+group by dept_no; 
+
+select dept_no,max(emp_salary) ,min(emp_salary) 
+from employee 
+group by dept_no; 
+
+select dept_no,max(emp_salary) ,min(emp_salary) ,avg(emp_salary) 
+from employee 
+group by dept_no;
+
+select emp_job,sum(emp_salary) 
+from employee
+ group by emp_job;
+ 
+ select emp_job,min(emp_salary) 
+ from employee 
+ group by emp_job; 
+ 
+ select dept_no,count(*) 
+ from employee 
+ group by dept_no 
+ having count(*)>=3;
+ 
+ select emp_job,sum(emp_salary) as total  
+ from employee 
+ group by emp_job 
+ having total > 500000; 
+ 
+ select emp_job, count(*) 
+ from employee
+ group by emp_job
+ having count(*)>3;
+ 
+ select * from employee;
+ 
+ select emp_job,count(*) 
+ from employee 
+ group by emp_job;
+ 
+ SHOW tables;
+ 
+ select *
+ from employee;
+ 
+ select emp_name,emp_salary 
+ from employee  
+ WHERE emp_salary =(select max(emp_salary) from employee);
+ 
+ select	emp_id, emp_name  
+ from employee 
+ where emp_job = 'clerk' and emp_salary = (select max(emp_salary)
+ from employee 
+ where emp_job = 'clerk');
+ 
+ SELECT emp_name 
+ from employee 
+ where emp_job = 'salesman' 
+ and emp_salary > (select max(emp_salary) 
+ from  employee 
+ WHERE emp_job = 'clerk');
+ 
+ select * from employee;
+ 
+ update employee 
+ set emp_salary = 12300  
+ where emp_name ='jayesh';
+ 
+ set sql_safe_updates = 0;
+ 
+ update employee  
+ set emp_salary= 14324 
+ where emp_name ='om';
+ 
+ select emp_name  
+ from employee  
+ where emp_job = 'clerk' 
+ and  emp_salary < (select emp_salary 
+ from employee where emp_name ='om' ) and emp_salary >
+ (select emp_salary  from employee  WHERE emp_name= 'swaraj');
+ 
+ select * 
+ from  employee e
+ where emp_salary = 
+ (select max(emp_salary) 
+ from employee
+ where dept_no=e.dept_no);
+ 
+ select *
+ from employee e
+ where emp_salary =
+ (select max(emp_salary)  
+ from employee
+ where emp_job=e.emp_job); 
+ 
+ select * from employee;
+ 
+ SELECT emp_name 
+ from employee 
+ where dept_no = (select dept_no from employee where emp_job='engineer'); 
+ 
+ select emp_name from employee order by emp_salary desc limit 1 offset 1;
+ select * from employee order by emp_salary desc;
+ 
+ select emp_name,count(*) as countnum from employee GROUP BY emp_name having count(*) >1; 
+ 
+select emp_name, emp_salary*12 as annualsal from employee;
+select * from employee limit 1;
+select * from employee where emp_id = (select max(emp_id)from employee) ; 
+
+select * from employee order by emp_id desc limit 1;
+
+select * from employee limit 5;
+
+select  * from employee limit 1 offset 9;
+
+select emp_name,emp_salary from employee order by emp_salary desc limit 3;
+
+select * 
+from ( select *, row_number() 
+over (order by emp_id) 
+as rn 
+from employee) 
+as num 
+where mod(rn,2)=1;
+
+select * 
+from (select *,row_number() 
+over (order by emp_id)  
+as rn 
+from employee) 
+as num 
+where mod(rn,2)=0;
+
+select emp_name,emp_salary
+from (
+select *, rank() 
+over(order by emp_salary) as  rnk 
+from employee) as sal 
+where rnk =3;
+
+select emp_name,emp_salary
+from (
+select *, rank() 
+over(order by emp_salary desc) as  rnk 
+from employee) as sal 
+where rnk =3;
+
+create table empdemo like employee;
+desc empdemo;
+select * from empdemo;
+
+select count(*) from employee;
+
+select * from employee limit (select count(*)/2 from employee);
+select version();
+
+with first50 as(
+select *,ROW_NUMBER()over(order by emp_id) as ranking from employee) 
+select * from first50 where ranking <= (SELECT count(*)/2 from employee);
+
+with last50 as (
+select *,row_number() over(order by emp_id) as ranking from employee)
+select * FROM last50 where ranking >(select count(*)/2 from employee); 
+
+show tables;
+create table copy as select * from employee;
+
+select * from copy;
+
+with last50a as (
+select *,ROW_NUMBER() over (order by emp_id) as  ranking from copy)
+select * from last50a where ranking  >(select count(*)/2 from copy);
+
+with first50a as (
+select *,ROW_NUMBER() over(order by emp_id ) as ranking from copy)
+select * from first50a where ranking <=(select count(*)/2 from copy);
+
+select * from employee union select *from copy;
+
+CREATE TABLE staff (
+    staff_id INT,
+    staff_name VARCHAR(50),
+    staff_salary INT
+);
+INSERT INTO staff (staff_id, staff_name, staff_salary) VALUES
+(1, 'Asha', 5000),
+(2, 'Ramesh', 8000),
+(3, 'Dipak', 6000),
+(4, 'Asha', 5000),
+(5, 'Ramesh', 8000),
+(6, 'Aarti', 9000);
+
+select staff_name,staff_salary from staff GROUP BY staff_name,staff_salary;
+
+select staff_name, staff_salary from staff
+union
+select staff_name, staff_salary from staff;
+
+select * from employee where dept_no is null;
+
+select * 
+from employee e
+inner 
+on e.emp_id=c.emp_id
+where e.dept_no is  null;
+
+SELECT *
+FROM (
+    SELECT *
+    FROM employee
+    ORDER BY emp_id DESC
+    LIMIT 5
+) AS last_five
+ORDER BY emp_id ASC;
+
+select * from employee where emp_name not in ('atharva','jayesh');
+
+select * from employee where hire_date < '2017-01-01';
+
+select dept_no, max(emp_salary) as maximum_salary from employee group by dept_no;
+
+select * from employee;
+
+
+
+select * from employee where manager_id is not null;
+
+select * from employee where year(hire_date)=2018 and emp_salary > 10000;
+
+
+ALTER TABLE employee
+ADD COLUMN email VARCHAR(100);
+
+UPDATE employee SET email = 'asha101@gmail.com' WHERE emp_id = 101;
+UPDATE employee SET email = 'ramesh102@gmail.com' WHERE emp_id = 102;
+UPDATE employee SET email = 'dipak103@gmail.com' WHERE emp_id = 103;
+UPDATE employee SET email = 'aarti104@gmail.com' WHERE emp_id = 104;
+UPDATE employee SET email = 'nisha105@gmail.com' WHERE emp_id = 105;
+UPDATE employee SET email = 'sahil106@gmail.com' WHERE emp_id = 106;
+UPDATE employee SET email = 'priya107@gmail.com' WHERE emp_id = 107;
+UPDATE employee SET email = 'aman108@gmail.com' WHERE emp_id = 108;
+UPDATE employee SET email = 'shruti109@gmail.com' WHERE emp_id = 109;
+UPDATE employee SET email = 'karan110@gmail.com' WHERE emp_id = 110;
+
+select emp_name from employee where email not REGEXP '^[a-z0-9]+@[a-z]+\\.[a-z]{3,} $';
+
+with recursive num as (
+select 1 as n 
+union all 
+select  n + 1 from num  where n <100
+
+)
+select n from num;
+
+delimiter //
+
+create procedure displaynum()
+begin
+	declare num int DEFAULT 1;
+    while num <100 do
+		select num as numbersfrom1to100;
+        set num=num+1;
+        end WHILE;
+	end //
+    
+    delimiter ;
+    
+    call displaynum();
+    select * from staff;
+    
+    select distinct * from staff;
+    
+    select * from (
+    select *, row_number()
+    over (PARTITION BY staff_name,staff_salary 
+    order by staff_id) 
+    as ranking from staff) as ranked
+    where ranking =1;
+    
+    select staff_name,staff_salary,count(*) 
+    as duplicatecount 
+    from staff 
+    GROUP BY staff_name,staff_salary  
+    HAVING count(*) >1 
+    order by duplicatecount desc ;
+    
+    create table taba(
+    a INT
+    );
+    
+    create table tabb(
+    b INT
+    );
+    
+    insert into taba VALUES 
+    (1),
+    (1),
+    (0),
+    (0),
+    (null),
+    (null),
+    (1);
+    INSERT INTO  tabb VALUES 
+    (1),
+    (2),
+    (0),
+    (0),
+    (null),
+    (null),
+    (1);
+
+    
+SELECT t1.a, t2.b
+from taba t1
+inner join tabb t2
+on t1.a=t2.b;
+
+
+create table name12 (
+id int,
+name1 char (50)
+); 
+create table surname(
+id int,
+surname char (50)
+);
+
+insert into name12 values (1,'jay'),(1,'omkar'), ('4','soham'), (2,'shiv'),(2,'sahil'),(3,'don');
+
+insert into surname values (1,'patil'),(2,'mankape') ;
+
+select t1.id,t1.name1,t2.surname 
+from name12 t1
+inner join surname t2
+on t1.id = t2.id;
+
+select t1.id,t1.name1,t2.surname 
+from name12 t1
+inner join surname t2
+on t2.id = t1.id;
+
+create table ddl(
+ddl_id int,
+ddl_name  char(50),
+ddl_)

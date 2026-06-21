@@ -1,0 +1,119 @@
+1. Write a Query to Display Odd Records from student Table.
+		We can check if the primary key or ID value is odd using the modulus (MOD or %) operator.
+			SELECT * FROM student WHERE MOD(student_id, 2) = 1;
+			
+2. Difference between NVL and NVL2 Functions.
+		NVL() Function
+			The NVL() function replaces a NULL value with a specified replacement value.
+			Syntax: 
+				NVL(expression, replacement_value)
+			If expression is NULL, it returns replacement_value.
+			Otherwise, it returns the expression.
+				Takes 2 parameters
+				Returns same data type as first parameter
+		NVL2() Function
+			The NVL2() function checks whether an expression is NULL:
+			Syntax:
+				NVL2(expression, value_if_not_null, value_if_null)
+			If it is not null, returns one value.
+			If it is null, returns another value.
+			Can return different data types
+			
+3. What is a Subquery?
+		A query within another query is called subquery.
+		Subquery executes first to provide data for the outer query.
+		Example:
+			SELECT employee_name FROM employee WHERE salary > (SELECT AVG(salary) FROM employee);
+			
+4. How to Find Duplicate Records in SQL?
+		Using GROUP BY and HAVING clause to group records and find where count is greater than 1.
+		SELECT student_name, COUNT(*)	
+		FROM student
+		GROUP BY student_name
+		HAVING COUNT(*) > 1;
+		
+5. What is CASE WHEN in SQL?
+		The CASE WHEN statement in SQL works like if-else logic.
+		It allows to perform conditional operations within  SELECT, UPDATE, or ORDER BY queries.
+		Syntax:
+			CASE
+			WHEN condition1 THEN result1
+			WHEN condition2 THEN result2
+			...
+			ELSE default_result
+			END
+		SQL checks conditions in order.
+		Returns the result of first true condition.
+		If no condition is true, then returns the ELSE result.
+		If ELSE is  omitted and no condition matches, returns NULL.
+	
+6. How to Find 2nd Highest Salary in SQL?
+		Method 1:
+			First, subquery finds highest salary.
+			Then, outer query finds maximum salary less than that.
+		    Example:
+				SELECT MAX(salary) FROM employee WHERE salary < (SELECT MAX(salary) FROM employee);
+		Method 2:
+			Using LIMIT 
+			Sort salaries in descending order, skip first (highest) and fetch next.
+			Example:
+				SELECT DISTINCT salary FROM employee ORDER BY salary DESC LIMIT 1 OFFSET 1;
+
+7. How to Delete Duplicate Rows in SQL?
+		Use ROW_NUMBER() or GROUP BY to identify and delete duplicates.
+		Assigns a row number for duplicate groups, keeps the first, deletes others.
+			
+			WITH CTE AS (
+			SELECT *, ROW_NUMBER() OVER (PARTITION BY student_name, dob ORDER BY student_id) AS rn
+			FROM student
+			)
+			DELETE FROM CTE WHERE rn > 1;
+			
+			OR
+		 Using DISTINCT to Create a New Clean Table
+			CREATE TABLE student_clean AS SELECT DISTINCT * FROM student;
+		
+			DROP TABLE student;
+			ALTER TABLE student_clean RENAME TO student;
+
+8. How to Drop a Column in SQL?
+		Use ALTER TABLE with DROP COLUMN.
+		ALTER TABLE student DROP COLUMN department;
+		
+		
+9. Difference between COALESCE() & ISNULL().
+		COALESCE()
+			Returns first non-null value from a list of expressions.
+			Can take multiple parameters.
+			Can handle complex, multi-option fallbacks.
+			Returns the data type of the highest precedence value
+			Example: 
+				SELECT COALESCE(NULL, NULL, 10, 20);
+					Checks each value left to right.
+					Returns first non-NULL value → 10
+			ISNULL()
+				Returns replacement if first value is NULL
+				Accepts only two parameters
+				Simple, single fallback replacement
+				Returns the data type of the first argument
+				Example:
+					SELECT ISNULL(NULL, 'Not Available');
+						If first value is NULL → returns 'Not Available'
+						Else → returns the first value.
+						
+10. How to delete duplicate records in SQL Server?
+		WITH DuplicateRecords AS (
+		SELECT 
+        *, 
+        ROW_NUMBER() OVER (
+            PARTITION BY column1, column2, column3 -- columns to check duplicates
+            ORDER BY (SELECT NULL)
+        ) AS row_num
+		FROM table_name
+		)
+		DELETE FROM DuplicateRecords
+		WHERE row_num > 1;
+
+			ROW_NUMBER() assigns a unique sequential number starting from 1 for each group of duplicate records (grouped using PARTITION BY). 
+			The first occurrence gets 1, and the rest get 2, 3, .... 
+			The DELETE command removes records where row_num > 1, i.e. the duplicates.

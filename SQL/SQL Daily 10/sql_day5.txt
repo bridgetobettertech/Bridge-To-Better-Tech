@@ -1,0 +1,71 @@
+Q.1) What are Tables and Fields?
+		Table:
+			A table is a collection of related data entries organized in rows and columns, much like an Excel sheet.
+			Each table has a unique name and contains records.
+		Fields:
+			Fields are the columns in a table. Each field represents a specific attribute or property of the data stored.
+	
+Q.2) What is a Join? List its different types.
+		A JOIN is used to combine rows from two or more tables based on a related column between them.
+			Join TypE:
+				INNER JOIN:	Returns matching records from both tables.
+				LEFT (OUTER) JOIN: Returns all records from the left table and matched records from the right table.
+				RIGHT (OUTER) JOIN:	Returns all records from the right table and matched records from the left table.
+				FULL (OUTER) JOIN: Returns all records when there is a match in either left or right table.
+				
+Q.3)What is a Self-Join?
+		A Self-Join is a regular join, but the table is joined with itself.
+		Used when a table contains hierarchical data.
+Q.4)What is a Cross-Join?
+		A Cross-Join returns the Cartesian product of both tables — every row of the first table is combined with every row of the second table.
+		
+Q.5) Difference between Clustered and Non-clustered Index.
+		Clustered Index:
+			Sorts and stores the data rows in the table based on key values.
+			Only one clustered index per table.
+			Faster when retrieving large ranges of data.
+		Non-Clustered Index:
+			Does not alter the data rows' order. Stores pointers to the data.
+			Can have multiple non-clustered indexes.
+			Better for retrieving specific, small sets of data.
+			
+Q.6) What is a Subquery? What are its types?
+		A Subquery is a query nested inside another query (usually inside a WHERE, FROM, or SELECT clause).
+			Types of Subqueries:
+				Single-row subquery: Returns one row.
+				Multiple-row subquery: Returns multiple rows.
+				Multiple-column subquery: Returns multiple columns.
+				Correlated subquery: Refers to a column from the outer query.
+				
+Q.7) Common Clauses used with SELECT query in SQL
+		WHERE → Filters records
+		GROUP BY → Groups records with identical data
+		HAVING → Filters groups (used after GROUP BY)
+		ORDER BY → Sorts result-set
+		DISTINCT → Returns only distinct (different) values
+		LIMIT → Restricts number of rows returned
+		
+Q.8) What are UNION, MINUS, and INTERSECT commands?
+		UNION:	Combines the result sets of two queries and removes duplicates.
+		MINUS:	Returns records from the first query that aren’t in the second.
+		INTERSECT:	Returns records that are common to both queries.
+Q.9) What is a Cursor? How to use a Cursor?
+		A Cursor is a database object used to retrieve, manipulate, and navigate through a result set row by row.
+			Steps to use a Cursor:
+				Declare Cursor
+				Open Cursor
+				Fetch Data
+				Close Cursor
+				Deallocate Cursor
+				
+Q.10) What are Entities and Relationships?
+		Entities:
+			An entity is any real-world object or thing about which data is stored in a database.
+				Example: Student, Employee, Book.
+
+		Relationships:
+			A relationship defines how two entities are connected in the database.
+				Types of Relationships:
+					One-to-One (1:1) — One entity relates to one other entity.
+					One-to-Many (1:N) — One entity relates to many others.
+					Many-to-Many (M:N) — Many entities relate to many others.

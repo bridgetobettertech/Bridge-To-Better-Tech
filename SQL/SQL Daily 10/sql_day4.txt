@@ -1,0 +1,74 @@
+Q.1) What is Instring?
+		The INSTR function in SQL returns the position (numeric value) of the first occurrence of a substring within a string.
+		If the substring isn’t found, it returns 0.
+			Syntax:
+				INSTR(string, substring)
+			 Example:
+				SELECT INSTR('AURANGABAD', 'GA') AS position;   Output: 6
+				
+				
+Q.2) What is SUBSTRING?
+		The SUBSTRING function extracts a portion of a string starting at a specified position, for a specified length.
+			 Syntax:
+				SUBSTRING(string, start_position, length)
+			 Example:
+				SELECT SUBSTRING('AURANGABAD', 4, 3) AS extracted_text; Output: 'ANG'
+				
+Q.3) What is DISTINCT?
+		DISTINCT is a keyword used in SQL to eliminate duplicate records in the result set and return only unique values.
+			 Syntax:
+				SELECT DISTINCT column_name FROM table_name;
+			Example:
+				SELECT DISTINCT city, department FROM employees;
+				
+Q.4)  What is CONCAT?
+		The CONCAT function is used to join two or more strings together into a single string.
+			Syntax:
+				CONCAT(string1, string2, string3, ...)
+			Example:
+				SELECT CONCAT('Hello ', 'Atharva') AS greeting;  Output: 'Hello Atharva'
+				
+Q.5) What is IN Operator?
+		The IN operator is used to filter the result set based on a list of allowed values.
+			Syntax:
+				SELECT column_name FROM table_name WHERE column_name IN (value1, value2, value3, ...);
+			Example:
+				SELECT * FROM employees WHERE city IN ('Mumbai', 'Pune', 'Nagpur');
+				
+Q.6) What is BETWEEN Operator?
+		The BETWEEN operator selects values within a given range. It is inclusive, meaning it includes the boundary values.
+			 Syntax:
+				SELECT column_name FROM table_name WHERE column_name BETWEEN value1 AND value2;
+			Example:
+				SELECT * FROM employees WHERE age BETWEEN 20 AND 30;
+				
+Q.7) What is AND and OR Operator?
+		AND :Both conditions must be true.
+		OR : If any one condition is true, the result is true.
+			Syntax:
+				SELECT * FROM employees WHERE city = 'Mumbai' AND age > 25;
+				SELECT * FROM employees WHERE city = 'Mumbai' OR age > 25;
+			
+Q.8) What is SUM?
+		The SUM() function returns the total sum of a numeric column’s values.
+			Syntax:
+				SELECT SUM(column_name) FROM table_name;
+			Example:
+				SELECT SUM(salary) FROM employees;
+				
+Q.9) What is MIN and MAX?
+		MIN() returns the smallest value in a column.
+		MAX() returns the largest value in a column.
+			Syntax:
+				SELECT MIN(column_name), MAX(column_name) FROM table_name;
+			 Example:
+				SELECT MIN(age), MAX(age) FROM employees;
+				
+Q.10) What is TOP?
+		TOP is used to limit the number of rows returned in a result set.
+		TOP is supported in SQL Server.
+		In MySQL, we use LIMIT
+			
+				
+			
+		

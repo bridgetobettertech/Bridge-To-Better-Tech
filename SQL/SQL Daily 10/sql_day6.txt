@@ -1,0 +1,100 @@
+Q. Write all the command and query for all given below.
+	CREATE
+		Create a new table, database, or user
+			Syntax:
+				CREATE DATABASE database_name;
+				
+				CREATE TABLE table_name (
+				column1 datatype,
+				column2 datatype,
+				...
+				);
+			Example:
+			CREATE DATABASE college;
+
+			CREATE TABLE students (
+			id INT PRIMARY KEY,
+			name VARCHAR(50),
+			city VARCHAR(50)
+			);
+			
+	ALTER
+		Modify structure of table.
+			Synatx:	
+				ALTER TABLE table_name ADD column_name datatype;
+				
+				ALTER TABLE table_name MODIFY column_name datatype;
+				
+				ALTER TABLE table_name DROP COLUMN  column_name;
+				
+			Example:
+				ALTER TABLE college ADD age int;
+				
+				ALTER TABLE college MODIFY  name char(50);
+				
+				ALTER TABLE college DROP COLUMN city;
+				
+		DROP
+			Delete an entire table  or database
+				Synatx:
+					DROP  DATABASE database_name;
+					
+					DROP TABLE table_name;
+				Example:
+					DROP TABLE college;
+					
+					DROP DATABASE students;
+					
+		TRUNCATE
+			Removes all records  from table but keeps structure.
+				Synatx:
+					TRUNCATE TABLE table_name;
+					
+				Example:
+					TRUNCATE TABLE college;
+					
+					
+		INSERT
+			Add new records to a table
+				Synatx:
+					INSERT INTO table_name (column1,column2,....) VALUES(value1,value1,...);
+				Example:
+					INSERT INTO college (name,city) VALUES ('ATHARVA','AURANGABAD');
+					
+		UPDATE 
+			Modify existing records
+				Synatx:
+					UPDATE table_name SET column1=value1,column2=value2 WHERE condtion;
+				Example:
+					UPDATE college SET city = 'PUNE' WHERE id = 1;
+					
+					
+		DELETE
+			Removes specific records
+				Syntax:
+					DELETE FROM table_name WHERE condtion;
+				Example:
+					DELETE FROM college  WHERE  id  =1;
+					
+		GRANT 
+			Provides specific privileges/permissions to a user
+				Synatx:
+					GRANT privilege_name 
+					ON database_name.table_name
+					to 'username'@'host';
+					
+				Example:
+					GRANT INSERT, UPDATE
+					ON students.college
+					to 'atharva'@'localhost';
+					
+			REVOKE:
+				Removes  granted privileges/permissions fromm user
+					Synatx:
+						REVOKE privilege_name 
+						ON database_name.table_name
+						FROM 'username'@'host';
+					Example:
+						REVOKE INSERT, UPDATE
+						ON students.college
+						FROM 'atharva'@'localhost';

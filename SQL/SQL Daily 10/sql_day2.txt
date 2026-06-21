@@ -1,0 +1,69 @@
+Q.1)What are the different attributes of Indexes?
+		Indexes improve data retrieval speed. Key attributes include:
+			Unique Index: Ensures all values in the indexed column are unique.
+			Clustered Index: Sorts and stores table rows based on index values (one per table).
+			Non-Clustered Index: Maintains a separate structure pointing to the table rows.
+			Composite Index: Built on multiple columns.
+			Bitmap Index: Ideal for columns with fewer distinct values (used in data warehousing).
+
+
+Q.2)What is a Cursor?
+		A cursor is a database object that allows you to process individual rows returned by a query, one at a time.
+		Useful for row-wise operations when set-based operations aren’t possible.
+
+Q.3)What is a One-to-One Relationship?
+		A one-to-one relationship means a single record in Table A relates to only one corresponding record in Table B.
+		Example: A person and their passport.
+
+Q.4)What is a One-to-Many Relationship?
+		A one-to-many relationship means one record in Table A relates to multiple records in Table B.
+		Example: A customer can have multiple orders.
+
+Q.5)What is DELETE?
+		The DELETE command is used to remove specific records from a table based on a condition using the WHERE clause.
+		Can be rolled back (if in a transaction).
+
+Q.6)What is DROP?
+		The DROP command is used to permanently remove a table or database schema along with its data.
+		Cannot be rolled back.
+
+Q..7)What is TRUNCATE?
+		The TRUNCATE command removes all records from a table instantly.
+			Resets identity columns.
+			Cannot use WHERE.
+			Faster than DELETE.
+			Usually cannot be rolled back.
+
+
+Q.8)Difference between DELETE and DROP
+       DELETE	DROP
+			Removes specific records	
+			Can use WHERE clause	
+			Can be rolled back	
+			Table remains	
+		DROP
+			Removes entire table structure and data
+			Cannot use WHERE
+			Cannot be rolled back
+			Table is deleted
+			
+			
+Q.9)Difference between TRUNCATE and DELETE
+		TRUNCATE
+			Deletes all rows quickly
+			Cannot use WHERE clause
+			Resets identity values
+			Faster operation
+			Transaction control varies
+		DELETE
+			Deletes specific rows
+			Can use WHERE clause
+			Retains identity values
+			Slower for large datasets
+			Can be rolled back
+
+Q.10)What is PL/SQL?
+		PL/SQL (Procedural Language/Structured Query Language) is Oracle’s procedural extension for SQL, allowing:
+			Use of variables, conditions, loops.
+			Writing blocks of procedural code with embedded SQL.
+			Creation of stored procedures, functions, triggers, and packages

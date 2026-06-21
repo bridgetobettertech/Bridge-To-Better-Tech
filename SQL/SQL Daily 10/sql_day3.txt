@@ -1,0 +1,82 @@
+1.NOT NULL Constraint.
+	Ensures that a column cannot have a NULL value.
+		Example:
+			CREATE TABLE student (
+			id INT NOT NULL,
+			name VARCHAR(50) NOT NULL
+			);
+
+2.UNIQUE Constraint.
+	Ensures that all values in a column are different (unique).
+		Example:
+			CREATE TABLE student (
+			roll_no INT UNIQUE,
+			name VARCHAR(50)
+			);
+			
+3.DEFAULT Constraint.
+	Provides a default value for a column when no value is specified.
+		Example:
+			CREATE TABLE student (
+			id INT,
+			city VARCHAR(50) DEFAULT 'Aurangabad'
+			);
+			
+4.CHECK Constraint.
+	Ensures that the value in a column meets a specific condition.
+		Example:
+			CREATE TABLE student (
+			age INT CHECK (age >= 18)
+			);
+			
+5.PRIMARY KEY Constraint.
+	Uniquely identifies each record in a table. It cannot have NULL values and must be unique.
+		Example:
+			CREATE TABLE student (
+			id INT PRIMARY KEY,
+			name VARCHAR(50)
+			);
+			
+6.FOREIGN KEY Constraint.
+	A field (or combination of fields) that refers to the PRIMARY KEY in another table. Used to establish a link between two tables.
+		Example:
+			CREATE TABLE department (
+			dept_id INT PRIMARY KEY,
+			dept_name VARCHAR(50)
+		);
+
+			CREATE TABLE employee (
+			emp_id INT PRIMARY KEY,
+			emp_name VARCHAR(50),
+			dept_id INT,
+			FOREIGN KEY (dept_id) REFERENCES department(dept_id)
+		);
+		
+7.What is select in SQL
+	 The SELECT statement is used to fetch data from a database table.
+		Example:
+			SELECT * FROM student;
+	 
+8.What is WHERE Clause?
+	The WHERE clause is used to filter records based on a specified condition.
+		Example:
+			SELECT * FROM student WHERE age >= 18;
+			
+9.What is HAVING Clause?
+	The HAVING clause is used to filter records after aggregation (like after using GROUP BY).
+		Example:
+			SELECT dept_id, COUNT(emp_id)
+			FROM employee
+			GROUP BY dept_id
+			HAVING COUNT(emp_id) > 5;
+	
+10.Difference between WHERE Clause and HAVING Clause.
+	WHERE Clause:
+		Filters records before grouping.
+		Can’t be used with aggregate functions (like COUNT, SUM).
+		Example: WHERE age > 20
+		
+	HAVING Clause:
+		Filters records after grouping
+		Can be used with aggregate functions.
+		Example: HAVING COUNT(id) > 2
